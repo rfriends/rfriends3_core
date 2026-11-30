@@ -42,6 +42,7 @@ cd $homedir/rfriends3/script/html
 ln -nfs temp webdav
 
 if [ $sys -eq 1 ]; then
+  sudo systemctl restart  $apache2
   sudo systemctl enable  $apache2
   sudo systemctl status  $apache2
 else 

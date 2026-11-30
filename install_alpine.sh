@@ -8,6 +8,7 @@
 # 1.5 2025/09/13 ffplay,alsa
 # 1.6 2025/10/29 crond
 # 1.7 2025/10/30 iwconfig
+# 1.8 2026/11/30 webdav.so
 #
 ver=1.6
 echo start $ver
@@ -61,8 +62,9 @@ export app_iproute="iproute2"
 #
 sudo apk --update-cache add tzdata
 #sudo cp /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
-
+sudo apk add --no-cache lighttpd-mod_webdav >> common.log
 sh common.sh 2>common.err | tee common.log
+
 echo --- commmon.err
 cat common.err
 # -----------------------------------------

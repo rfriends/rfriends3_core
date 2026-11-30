@@ -28,7 +28,11 @@ sudo cp -f 000-default.conf $apache_conf_dir/sites-enabled/000-default.conf
 
 # override
 if [ $sys -eq 1 ]; then
-  sh apache2_override.sh
+  #cd $curdir/skel_apache
+  sudo mkdir -p /etc/systemd/system/apache2.service.d/
+  sed -e s%rfriendshomedir%$homedir%g apache2_override.conf.skel > apache2_override.conf
+  sudo cp apache2_override.conf /etc/systemd/system/apache2.service.d/override.conf
+  sudo systemctl daemon-reload
   echo apache2_override on
 fi
 

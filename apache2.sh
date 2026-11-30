@@ -19,13 +19,18 @@ sed -e s%rfriendsport%$port%g ports.conf.skel > ports.conf
 
 sed -e s%rfriendshomedir%$homedir%g 000-default.conf.skel > 000-default.conf1
 sed -e s%rfriendsport%$port%g 000-default.conf1 > 000-default.conf
-sed -e s%rfriendshomedir%$homedir%g apache2_override.conf.skel > apache2_override.conf
 
 sudo cp -f apache2.conf $apache_conf_dir/apache2.conf
 sudo cp -f envvars      $apache_conf_dir/envvars
 sudo cp -f ports.conf   $apache_conf_dir/ports.conf
 
 sudo cp -f 000-default.conf $apache_conf_dir/sites-enabled/000-default.conf
+
+# override
+if [ $sys -eq 1 ]; then
+  sh apache2_override.sh
+  echo apache2_override on
+fi
 
 # webdav
 
@@ -37,9 +42,6 @@ cd $homedir/rfriends3/script/html
 ln -nfs temp webdav
 
 if [ $sys -eq 1 ]; then
-  sh apache2_override.sh
-  echo apache2_override on
-
   sudo systemctl enable  $apache2
   sudo systemctl status  $apache2
 else 

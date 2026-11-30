@@ -1,6 +1,7 @@
 #!/bin/sh
 # httpd for arch
 # 2026/05/02
+# 2026/11/30 override
 #
 echo "httpd"
 #
@@ -23,17 +24,23 @@ sed -e s%rfriendsport%$port%g httpd.conf3 > httpd.conf
 
 sudo cp -f httpd.conf $apache_conf_dir/httpd.conf
 
-# webdav
+# override
+if [ $sys -eq 1 ]; then
+  sudo mkdir -p /etc/systemd/system/httpd.service.d/
+  sed -e s%rfriendshomedir%$homedir%g apache2_override.conf.skel > apache2_override.conf
+  sudo cp apache2_override.conf /etc/systemd/system/httpd.service.d/override.conf
+  sudo systemctl daemon-reload
+fi
 
+# webdav
 #cd $homedir/rfriends3/script/html
 #ln -nfs temp webdav
 
 if [ $sys -eq 1 ]; then
-  sh httpd_override.sh
-  echo httpd_override on
-  
+  sudo systemctl restart httpd 
   sudo systemctl enable  httpd
   sudo systemctl status  httpd
+  echo httpd_override on
 else 
   sudo service $apache2 restart
   sudo service $apache2 enable

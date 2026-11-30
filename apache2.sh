@@ -1,6 +1,7 @@
 #!/bin/sh
 # Apache2
 # 2026/05/02
+# 2026/11/30 override
 #
 echo "apache2"
 #
@@ -18,6 +19,7 @@ sed -e s%rfriendsport%$port%g ports.conf.skel > ports.conf
 
 sed -e s%rfriendshomedir%$homedir%g 000-default.conf.skel > 000-default.conf1
 sed -e s%rfriendsport%$port%g 000-default.conf1 > 000-default.conf
+sed -e s%rfriendshomedir%$homedir%g apache2_override.conf.skel > apache2_override.conf
 
 sudo cp -f apache2.conf $apache_conf_dir/apache2.conf
 sudo cp -f envvars      $apache_conf_dir/envvars

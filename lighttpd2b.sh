@@ -113,7 +113,8 @@ if [ $sys -eq 1 ]; then
   #  done
   #fi
   
-  sudo systemctl restart $lighttpd
+  sudo systemctl stop   $lighttpd
+  sudo systemctl start  $lighttpd
   sudo systemctl status $lighttpd
 else 
   if [ $distro = "netbsd" ]; then

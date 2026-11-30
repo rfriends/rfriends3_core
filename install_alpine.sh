@@ -10,7 +10,7 @@
 # 1.7 2025/10/30 iwconfig
 # 1.8 2026/11/30 webdav.so
 #
-ver=1.6
+ver=1.8
 echo start $ver
 echo
 sudo apk update

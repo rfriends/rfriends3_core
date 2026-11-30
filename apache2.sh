@@ -11,7 +11,7 @@ docroot_dir=$homedir/rfriends3/script/html
 
 cd $curdir/skel_apache
 
-# sed -i は使用しないこと
+# sed -i は使用しないこと(bsd対策)
 
 sed -e s%rfriendshomedir%$homedir%g apache2.conf.skel > apache2.conf
 sed -e s%rfriendsuser%$user%g   envvars.skel > envvars

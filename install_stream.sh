@@ -86,7 +86,9 @@ sudo dnf install p7zip p7zip-plugins
 sh common.sh 2>common.err | tee common.log
 # -----------------------------------------
 # 2026/12/26
-
+if [ ! -e /usr/bin/AtomicParsley ]; then
+  sudo dnf install AtomicParsley >> common.log
+fi
 # -----------------------------------------
 echo --- commmon.err
 cat common.err

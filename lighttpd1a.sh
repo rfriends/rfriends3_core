@@ -127,7 +127,7 @@ else
   # echo lighttpd_override on
   # sudo systemctl daemon-reload
   sudo service $lighttpd restart
-  sudo service $lighttpd enable
+  #sudo service $lighttpd enable
   sudo service $lighttpd status
 fi
 sudo touch $conf_dir/$onver

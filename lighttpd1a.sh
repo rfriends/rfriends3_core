@@ -125,7 +125,7 @@ if [ $sys -eq 1 ]; then
 else 
   sh lighttpd_override.sh
   echo lighttpd_override on
-  sudo systemctl daemon-reload
+  # sudo systemctl daemon-reload
   sudo service $lighttpd restart
   sudo service $lighttpd enable
   sudo service $lighttpd status

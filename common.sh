@@ -40,6 +40,9 @@ echo
 echo start install_common $ver
 echo `date`
 echo
+
+. ./timer.sh
+
 # -----------------------------------------
 export curdir=$(cd $(dirname $0);pwd)
 #
@@ -166,6 +169,8 @@ if [ $user = "root" ] && [ $permitroot = "off" ]; then
   echo ユーザがrootではインストールできません。
   exit 1
 fi
+# =========================================
+timer_start
 # =========================================
 echo
 echo set timezone to tokyo
@@ -370,5 +375,6 @@ echo `date`
 echo end install common
 echo
 # -----------------------------------------
+timer_end
 exit 0
 # -----------------------------------------

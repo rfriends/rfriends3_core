@@ -343,12 +343,13 @@ fi
 # -----------------------------------------
 echo at $optat
 if [ $optat = "on" ]; then
-  sh at.sh
+  sudo $cmd $at
+  enable_and_start $at
 fi
 # -----------------------------------------
 echo cron $optcron
 if [ $optcron = "on" ]; then
-  sh cron.sh
+  sudo $cmd $app_cron
   enable_and_start $cron
 fi
 # -----------------------------------------

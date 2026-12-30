@@ -288,7 +288,7 @@ sudo $cmd php-ctype
 sudo $cmd php-intl
 sudo $cmd php-xml
 sudo $cmd php-simplexml
-sudo $cmd php-openssl
+sudo $cmd php-openssl || true
 sudo $cmd php-dom
 
 sudo $cmd libssh2-1

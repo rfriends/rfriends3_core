@@ -417,6 +417,9 @@ elif [ $optlighttpd = "on2b" ]; then
   export cache_dir="$PREFIX/var/cache/lighttpd"
   sh lighttpd2b.sh
 fi
+if [ $optlighttpd -ne "off" ]; then
+  enable_and_start $lighttpd
+fi
 # -----------------------------------------
 echo
 echo install apache2
@@ -437,6 +440,9 @@ echo apache -- 3
 if [ $optapache2 = "onhtb" ]; then
   echo apache2 $optapache2 $apache_conf_dir
   sh httpdb.sh
+fi
+if [ $optapache2 -ne "off" ]; then
+  enable_and_start $apache2
 fi
 #
 # -----------------------------------------

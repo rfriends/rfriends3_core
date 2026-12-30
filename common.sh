@@ -34,7 +34,8 @@
 # 6.4 2026/06/26 add mpv
 # 6.5 2026/0t/24 add alsa-utils
 # 6.6 snap
-ver=6.6
+# 7.0 renew
+ver=7.0
 # -----------------------------------------
 echo
 echo start install_common $ver
@@ -165,10 +166,87 @@ if [ -z "$app_iproute" ]; then
   export app_iproute="iproute2"
 fi
 # =========================================
-if [ $user = "root" ] && [ $permitroot = "off" ]; then
+init_service_manager() {
+    [ -n "$INIT_SYS" ] && return 0
+
+    if [ -d /run/systemd/system ]; then
+        INIT_SYS="systemd"
+    elif [ -d /run/openrc ]; then
+        INIT_SYS="openrc"
+    elif [ -f /etc/inittab ] || [ "$(cat /proc/1/comm 2>/dev/null)" = "init" ]; then
+        INIT_SYS="sysvinit"
+        if command -v update-rc.d >/dev/null 2>&1; then
+            SYSV_ENABLE_CMD="update-rc.d"
+        elif command -v chkconfig >/dev/null 2>&1; then
+            SYSV_ENABLE_CMD="chkconfig"
+        else
+            SYSV_ENABLE_CMD="none"
+        fi
+    else
+        INIT_SYS="unknown"
+        return 1
+    fi
+}
+
+enable_and_start() {
+    SVC_NAME="$1"
+    [ -z "$INIT_SYS" ] && init_service_manager
+
+    case "$INIT_SYS" in
+        systemd)
+            "$PRIV_CMD" systemctl enable --now "$SVC_NAME"
+            ;;
+        openrc)
+            "$PRIV_CMD" rc-update add "$SVC_NAME" default
+            "$PRIV_CMD" rc-service "$SVC_NAME" start
+            ;;
+        sysvinit)
+            case "$SYSV_ENABLE_CMD" in
+                update-rc.d) "$PRIV_CMD" update-rc.d "$SVC_NAME" defaults ;;
+                chkconfig)   "$PRIV_CMD" chkconfig "$SVC_NAME" on ;;
+            esac
+
+            if command -v service >/dev/null 2>&1; then
+                "$PRIV_CMD" service "$SVC_NAME" start
+            elif [ -x "/etc/init.d/$SVC_NAME" ]; then
+                "$PRIV_CMD" "/etc/init.d/$SVC_NAME" start
+            fi
+            ;;
+        *)
+            echo "error unknown ($INIT_SYS)" >&2
+            return 1
+            ;;
+    esac
+}
+# =========================================
+if [ "$(id -u)" -eq 0 ] && [ $user = "root" ] && [ $permitroot = "off" ]; then
   echo ユーザがrootではインストールできません。
   exit 1
 fi
+# ========================================= add new
+# only sudo
+>> COMMENT
+if command -v sudo >/dev/null 2>&1; then
+    PRIV_CMD="sudo"
+elif command -v doas >/dev/null 2>&1; then
+    PRIV_CMD="doas"
+else
+    echo "error not found sudo or doas"
+    exit 1
+fi
+
+if ! "$PRIV_CMD" true; then
+    echo "error $PRIV_CMD"
+    exit 1
+fi
+COMMENT
+
+if ! init_service_manager; then
+    echo "error init system"
+    exit 1
+fi
+
+echo "init : $INIT_SYS "
 # =========================================
 timer_start
 # =========================================

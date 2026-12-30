@@ -190,6 +190,12 @@ init_service_manager() {
 
 enable_and_start() {
     SVC_NAME="$1"
+
+    if [ -z "$SVC_NAME" ]; then
+        echo "error SVC_NAME is empty"
+        return 1
+    fi
+    
     [ -z "$INIT_SYS" ] && init_service_manager
 
     case "$INIT_SYS" in

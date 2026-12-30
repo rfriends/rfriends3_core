@@ -391,7 +391,7 @@ echo
 echo samba $optsamba
 if [ $optsamba = "on" ]; then
   sh samba.sh
-  enable_and_start $samba
+  enable_and_start smbd
 fi
 # -----------------------------------------
 echo

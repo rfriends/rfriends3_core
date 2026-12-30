@@ -246,6 +246,7 @@ if ! init_service_manager; then
     exit 1
 fi
 
+export $INIT_SYS
 echo "init : $INIT_SYS "
 # =========================================
 timer_start
@@ -343,7 +344,6 @@ fi
 echo at $optat
 if [ $optat = "on" ]; then
   sh at.sh
-  enable_and_start $atd
 fi
 # -----------------------------------------
 echo cron $optcron

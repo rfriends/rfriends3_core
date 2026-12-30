@@ -225,7 +225,7 @@ if [ "$(id -u)" -eq 0 ] && [ $user = "root" ] && [ $permitroot = "off" ]; then
 fi
 # ========================================= add new
 # only sudo
->> COMMENT
+<< COMMENT
 if command -v sudo >/dev/null 2>&1; then
     PRIV_CMD="sudo"
 elif command -v doas >/dev/null 2>&1; then
@@ -417,7 +417,7 @@ elif [ $optlighttpd = "on2b" ]; then
   export cache_dir="$PREFIX/var/cache/lighttpd"
   sh lighttpd2b.sh
 fi
-if [ $optlighttpd -ne "off" ]; then
+if [ $optlighttpd != "off" ]; then
   enable_and_start $lighttpd
 fi
 # -----------------------------------------
@@ -441,7 +441,7 @@ if [ $optapache2 = "onhtb" ]; then
   echo apache2 $optapache2 $apache_conf_dir
   sh httpdb.sh
 fi
-if [ $optapache2 -ne "off" ]; then
+if [ $optapache2 != "off" ]; then
   enable_and_start $apache2
 fi
 #

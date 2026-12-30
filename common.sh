@@ -343,11 +343,13 @@ fi
 echo at $optat
 if [ $optat = "on" ]; then
   sh at.sh
+  enable_and_start $atd
 fi
 # -----------------------------------------
 echo cron $optcron
 if [ $optcron = "on" ]; then
   sh cron.sh
+  enable_and_start $cron
 fi
 # -----------------------------------------
 echo
@@ -378,6 +380,7 @@ echo
 echo samba $optsamba
 if [ $optsamba = "on" ]; then
   sh samba.sh
+  enable_and_start $samba
 fi
 # -----------------------------------------
 echo

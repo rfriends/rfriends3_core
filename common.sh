@@ -428,6 +428,7 @@ elif [ $optlighttpd = "on2b" ]; then
   sh lighttpd2b.sh
 fi
 if [ $optlighttpd != "off" ]; then
+  echo enable $lighttpd
   enable_and_start $lighttpd
 fi
 # -----------------------------------------
@@ -452,6 +453,7 @@ if [ $optapache2 = "onhtb" ]; then
   sh httpdb.sh
 fi
 if [ $optapache2 != "off" ]; then
+  echo enable $apache2
   enable_and_start $apache2
 fi
 #

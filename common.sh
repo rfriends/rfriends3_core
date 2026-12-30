@@ -341,12 +341,14 @@ if [ ! -e /usr/bin/AtomicParsley ]; then
   sudo ln -s /usr/bin/atomicparsley /usr/bin/AtomicParsley
 fi
 # -----------------------------------------
-echo $at $optat
+echo
+echo at $optat
 if [ $optat = "on" ]; then
-  sudo $cmd $at
-  enable_and_start $at
+  sudo $cmd at
+  enable_and_start at
 fi
 # -----------------------------------------
+echo
 echo $cron $optcron
 if [ $optcron = "on" ]; then
   sudo $cmd $app_cron

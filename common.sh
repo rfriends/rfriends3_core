@@ -225,6 +225,8 @@ if [ "$(id -u)" -eq 0 ] && [ $user = "root" ] && [ $permitroot = "off" ]; then
 fi
 # ========================================= add new
 # only sudo
+PRIV_CMD='sudo'
+
 << COMMENT
 if command -v sudo >/dev/null 2>&1; then
     PRIV_CMD="sudo"

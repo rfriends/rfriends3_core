@@ -347,7 +347,7 @@ echo
 echo at $optat
 if [ $optat = "on" ]; then
   sudo $cmd at
-  enable_and_start at
+  enable_and_start atd
 fi
 # -----------------------------------------
 echo

@@ -74,6 +74,7 @@ if [ $? -eq 1 ]; then
   echo $user | sudo tee -a /etc/at.allow
 fi
 # -----------------------------------------
+>> COMMENT
 echo /etc/local.d
 cat <<EOF > rf3.start
 rc-service lighttpd start
@@ -84,6 +85,7 @@ EOF
 chmod 755 rf3.start
 sudo cp rf3.start /etc/local.d/.
 sudo rc-update add local
+COMMENT
 # -----------------------------------------
 # iwconfig
 sudo apk add wireless-tools

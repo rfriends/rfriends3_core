@@ -74,7 +74,7 @@ if [ $? -eq 1 ]; then
   echo $user | sudo tee -a /etc/at.allow
 fi
 # -----------------------------------------
->> COMMENT
+<< COMMENT
 echo /etc/local.d
 cat <<EOF > rf3.start
 rc-service lighttpd start
